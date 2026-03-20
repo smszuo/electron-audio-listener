@@ -1,0 +1,39 @@
+{
+  "name": "electron-audio-listener",
+  "version": "1.0.0",
+  "description": "Mic + system loopback meters; offline STT via Vosk (Electron)",
+  "main": "main.js",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/patch-ffi-deps.cjs && node scripts/rebuild-vosk.cjs",
+    "rebuild:vosk": "node scripts/rebuild-vosk.cjs",
+    "rebuild:vosk:force": "node scripts/rebuild-vosk.cjs --force",
+    "get-model": "node scripts/fetch-vosk-model.cjs"
+  },
+  "keywords": ["electron", "audio", "vosk"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "vosk": "^0.3.39"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.0",
+    "electron": "^33.4.0",
+    "node-gyp": "^10.2.0"
+  },
+  "pnpm": {
+    "neverBuiltDependencies": [
+      "@breush/ffi-napi",
+      "@breush/ref-napi",
+      "vosk"
+    ],
+    "overrides": {
+      "ffi-napi": "npm:@breush/ffi-napi@4.0.13",
+      "ref-napi": "npm:@breush/ref-napi@4.0.9",
+      "node-addon-api": "8.3.0"
+    }
+  }
+}

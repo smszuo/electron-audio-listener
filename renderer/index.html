@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio listener</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Audio listener</h1>
+      <p class="lede">
+        Microphone and system output level meters. Offline speech-to-text uses <strong>Vosk</strong> (English small model) on the mic stream.
+      </p>
+    </header>
+
+    <p id="app-error" class="error" hidden></p>
+
+    <section class="controls">
+      <div class="row">
+        <button type="button" id="btn-mic-start" class="btn primary">Start microphone</button>
+        <button type="button" id="btn-mic-stop" class="btn" disabled>Stop microphone</button>
+        <span id="mic-status" class="status"></span>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-loop-start" class="btn primary">Start system output</button>
+        <button type="button" id="btn-loop-stop" class="btn" disabled>Stop system output</button>
+        <span id="loop-status" class="status"></span>
+      </div>
+    </section>
+
+    <section class="meters">
+      <div class="meter-card">
+        <h2>Microphone</h2>
+        <canvas id="canvas-mic" width="400" height="120" aria-label="Microphone level"></canvas>
+      </div>
+      <div class="meter-card">
+        <h2>System output</h2>
+        <canvas id="canvas-loop" width="400" height="120" aria-label="System output level"></canvas>
+      </div>
+    </section>
+
+    <section class="vosk-section" aria-labelledby="vosk-heading">
+      <h2 id="vosk-heading">Offline transcript (Vosk)</h2>
+      <p class="hint">
+        Runs fully offline after you install the model (<code>pnpm run get-model</code>). Uses the same microphone as the meter above. English (small) model.
+      </p>
+      <div class="row wrap">
+        <button type="button" id="btn-vosk-start" class="btn primary">Start Vosk</button>
+        <button type="button" id="btn-vosk-stop" class="btn" disabled>Stop Vosk</button>
+      </div>
+      <div class="transcript-box" id="vosk-log" aria-live="polite"></div>
+      <p class="interim" id="vosk-partial" aria-live="polite"></p>
+    </section>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
